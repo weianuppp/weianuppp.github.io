@@ -2,15 +2,50 @@
   <div class="masthead__inner-wrap">
     <div class="masthead__menu">
       <nav id="site-nav" class="greedy-nav">
-        <button><div class="navicon"></div></button>
+        <button type="button" class="nav-toggle" aria-label="导航菜单" aria-expanded="false" aria-controls="site-nav-overflow"><span class="navicon" aria-hidden="true"></span></button>
         <ul class="visible-links">
           <li class="masthead__menu-item masthead__menu-item--lg masthead__menu-home-item"><a href="#about-me">WeiAn</a></li>
           {% for link in site.data.navigation.main %}
             <li class="masthead__menu-item"><a href="{{ domain }}{{ link.url }}">{{ link.title }}</a></li>
           {% endfor %}
         </ul>
-        <ul class="hidden-links hidden"></ul>
+        <ul id="site-nav-overflow" class="hidden-links hidden"></ul>
       </nav>
+      <div class="theme-switcher">
+        <svg class="theme-symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <symbol id="theme-sun" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M6.343 17.657l-1.414 1.414m1.414-12.728L4.929 4.929m12.728 1.414 1.414-1.414m-1.414 12.728 1.414 1.414M4 12H2M12 4V2m8 10h2m-10 8v2"/>
+          </symbol>
+          <symbol id="theme-system" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M12 3v18m0-7 7-7m-7 12 8.5-8.5m-8.5-1.5 4-4"/>
+          </symbol>
+          <symbol id="theme-moon" viewBox="0 0 24 24">
+            <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446 9 9 0 1 1-8.313-12.454V3"/>
+            <path d="M17 4a2 2 0 0 0 2 2 2 2 0 0 0-2 2 2 2 0 0 0-2-2 2 2 0 0 0 2-2M19 11h2m-1-1v2"/>
+          </symbol>
+          <symbol id="theme-check" viewBox="0 0 24 24">
+            <path d="m5 12 4 4L19 6"/>
+          </symbol>
+        </svg>
+        <button type="button" class="theme-toggle" aria-label="外观模式：跟随系统" aria-expanded="false" aria-controls="theme-options">
+          <svg class="theme-current-icon theme-current-icon--light" aria-hidden="true"><use href="#theme-sun"/></svg>
+          <svg class="theme-current-icon theme-current-icon--system" aria-hidden="true"><use href="#theme-system"/></svg>
+          <svg class="theme-current-icon theme-current-icon--dark" aria-hidden="true"><use href="#theme-moon"/></svg>
+        </button>
+        <div id="theme-options" class="theme-options" role="group" aria-label="外观模式">
+          <button type="button" data-theme-choice="light" aria-label="浅色模式" aria-pressed="false" title="浅色模式">
+            <svg aria-hidden="true"><use href="#theme-sun"/></svg><span class="theme-label">浅色模式</span><svg class="theme-check" aria-hidden="true"><use href="#theme-check"/></svg>
+          </button>
+          <button type="button" data-theme-choice="system" aria-label="跟随系统" aria-pressed="true" title="跟随系统">
+            <svg aria-hidden="true"><use href="#theme-system"/></svg><span class="theme-label">跟随系统</span><svg class="theme-check" aria-hidden="true"><use href="#theme-check"/></svg>
+          </button>
+          <button type="button" data-theme-choice="dark" aria-label="深色模式" aria-pressed="false" title="深色模式">
+            <svg aria-hidden="true"><use href="#theme-moon"/></svg><span class="theme-label">深色模式</span><svg class="theme-check" aria-hidden="true"><use href="#theme-check"/></svg>
+          </button>
+        </div>
+      </div>
     </div>
   </div>
 </div>
