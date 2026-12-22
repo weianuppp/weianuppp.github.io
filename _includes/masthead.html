@@ -30,9 +30,11 @@
           </symbol>
         </svg>
         <button type="button" class="theme-toggle" aria-label="外观模式：跟随系统" aria-expanded="false" aria-controls="theme-options">
-          <svg class="theme-current-icon theme-current-icon--light" aria-hidden="true"><use href="#theme-sun"/></svg>
-          <svg class="theme-current-icon theme-current-icon--system" aria-hidden="true"><use href="#theme-system"/></svg>
-          <svg class="theme-current-icon theme-current-icon--dark" aria-hidden="true"><use href="#theme-moon"/></svg>
+          <span class="theme-toggle-motion" aria-hidden="true">
+            <svg class="theme-current-icon theme-current-icon--light" aria-hidden="true"><use href="#theme-sun"/></svg>
+            <svg class="theme-current-icon theme-current-icon--system" aria-hidden="true"><use href="#theme-system"/></svg>
+            <svg class="theme-current-icon theme-current-icon--dark" aria-hidden="true"><use href="#theme-moon"/></svg>
+          </span>
         </button>
         <div id="theme-options" class="theme-options" role="group" aria-label="外观模式">
           <button type="button" data-theme-choice="light" aria-label="浅色模式" aria-pressed="false" title="浅色模式">

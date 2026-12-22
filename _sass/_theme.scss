@@ -145,8 +145,14 @@ $theme-menu-transition: opacity 0.2s ease, transform 0.22s ease, visibility 0.2s
   a {
     color: var(--site-muted);
 
-    &:hover {
+    &:active {
       color: var(--site-hover);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      &:hover {
+        color: var(--site-hover);
+      }
     }
   }
 
@@ -273,6 +279,19 @@ $theme-menu-transition: opacity 0.2s ease, transform 0.22s ease, visibility 0.2s
 
   .theme-toggle {
     position: relative;
+
+    .theme-toggle-motion {
+      position: relative;
+      display: grid;
+      place-items: center;
+      width: 20px;
+      height: 20px;
+      transition: transform 0.28s cubic-bezier(0.2, 0.75, 0.25, 1);
+    }
+
+    &[aria-expanded="true"] .theme-toggle-motion {
+      transform: rotate(40deg) scale(1.08);
+    }
 
     .theme-current-icon {
       position: absolute;

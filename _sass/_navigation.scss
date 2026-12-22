@@ -184,8 +184,14 @@
     color: $masthead-link-color;
     text-decoration: none;
 
-    &:hover {
+    &:active {
       color: $masthead-link-color-hover;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      &:hover {
+        color: $masthead-link-color-hover;
+      }
     }
   }
 
@@ -241,10 +247,13 @@
                 transform: scaleX(0); /* hide*/
       }
 
-      &:hover:before {
-        -webkit-transform: scaleX(1);
-            -ms-transform: scaleX(1);
-                transform: scaleX(1); /* reveal*/
+      @media (hover: hover) and (pointer: fine) {
+        &:hover:before,
+        &:focus-visible:before {
+          -webkit-transform: scaleX(1);
+              -ms-transform: scaleX(1);
+                  transform: scaleX(1); /* reveal*/
+        }
       }
     }
   }
