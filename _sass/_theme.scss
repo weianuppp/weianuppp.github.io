@@ -470,6 +470,11 @@ hr,
   color: var(--site-list-marker);
 }
 
+.author__urls,
+.author__urls_sm {
+  color: var(--site-text);
+}
+
 .author__urls {
   background: var(--site-surface);
   border-color: var(--site-border);
@@ -545,6 +550,7 @@ body,
 .page__content ul li::before,
 .author__avatar img,
 .author__urls,
+.author__urls_sm,
 .author__urls:before,
 .author__urls:after,
 .social-icons .fa,
@@ -570,6 +576,11 @@ thead,
 td,
 .page__footer {
   transition: $theme-color-transition;
+}
+
+#main .author__urls a,
+#main .author__urls_sm a {
+  transition: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
