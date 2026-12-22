@@ -119,11 +119,15 @@ $theme-menu-transition: opacity 0.2s ease, transform 0.22s ease, visibility 0.2s
   cursor: pointer;
   transition: $theme-color-transition;
 
-  &:hover,
+  &:active,
   &[aria-expanded="true"] {
     color: var(--site-nav-active-ink);
-    background-color: var(--site-nav-track);
-    border-color: var(--site-nav-border);
+  }
+
+  @media (hover: hover) {
+    &:hover {
+      color: var(--site-nav-active-ink);
+    }
   }
 
   &:focus-visible {
@@ -209,7 +213,7 @@ $theme-menu-transition: opacity 0.2s ease, transform 0.22s ease, visibility 0.2s
     margin-top: 7px;
     padding: 5px;
     min-width: 122px;
-    border-radius: 10px;
+    border-radius: 0;
     background: var(--site-surface);
     border-color: var(--site-border);
     transition: $theme-menu-transition;
@@ -290,7 +294,7 @@ $theme-menu-transition: opacity 0.2s ease, transform 0.22s ease, visibility 0.2s
     padding: 5px;
     gap: 2px;
     border: 1px solid var(--site-nav-border);
-    border-radius: 10px;
+    border-radius: 0;
     background-color: var(--site-surface);
     box-shadow: 0 5px 18px rgba(0, 0, 0, 0.17);
     transform-origin: top right;
