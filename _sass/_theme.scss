@@ -137,6 +137,8 @@ $theme-menu-transition: opacity 0.2s ease, transform 0.22s ease, visibility 0.2s
 }
 
 .greedy-nav {
+  display: flex;
+  align-items: center;
   flex: 1;
   min-width: 0;
   min-height: 40px;
@@ -145,7 +147,8 @@ $theme-menu-transition: opacity 0.2s ease, transform 0.22s ease, visibility 0.2s
   a {
     color: var(--site-muted);
 
-    &:active {
+    &:active,
+    &.is-tapped {
       color: var(--site-hover);
     }
 
@@ -206,8 +209,12 @@ $theme-menu-transition: opacity 0.2s ease, transform 0.22s ease, visibility 0.2s
     }
   }
 
-  .visible-links a:before {
-    background: var(--site-nav-indicator);
+  .visible-links {
+    flex: 0 0 auto;
+
+    a:before {
+      background: var(--site-nav-indicator);
+    }
   }
 
   .hidden-links {

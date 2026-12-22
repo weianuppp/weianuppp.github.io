@@ -247,6 +247,10 @@
                 transform: scaleX(0); /* hide*/
       }
 
+      &.is-tapped:before {
+        transform: scaleX(1);
+      }
+
       @media (hover: hover) and (pointer: fine) {
         &:hover:before,
         &:focus-visible:before {

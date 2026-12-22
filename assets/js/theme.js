@@ -38,8 +38,12 @@
     var themeOptions = switcher.querySelector('.theme-options');
     var nav = document.getElementById('site-nav');
     var navToggle = nav.querySelector('.nav-toggle');
+    var visibleLinks = nav.querySelector('.visible-links');
     var navMenu = nav.querySelector('.hidden-links');
     var desktopLayout = window.matchMedia('(min-width: 48em)');
+    var desktopHover = window.matchMedia('(hover: hover) and (pointer: fine)');
+    var tappedLink;
+    var tapTimeout;
 
     function setThemeMenu(open) {
       open = open && !desktopLayout.matches;
@@ -76,6 +80,20 @@
     navToggle.addEventListener('click', function () {
       setThemeMenu(false);
       syncNavMenu();
+    });
+
+    visibleLinks.addEventListener('click', function (event) {
+      var link = event.target.closest('a');
+      if (!link || desktopHover.matches) return;
+
+      window.clearTimeout(tapTimeout);
+      if (tappedLink && tappedLink !== link) tappedLink.classList.remove('is-tapped');
+      tappedLink = link;
+      tappedLink.classList.add('is-tapped');
+      tapTimeout = window.setTimeout(function () {
+        tappedLink.classList.remove('is-tapped');
+        tappedLink = null;
+      }, 400);
     });
 
     document.querySelectorAll('[data-theme-choice]').forEach(function (button) {
