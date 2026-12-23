@@ -87,14 +87,14 @@
 
 }
 
-$scroll_offset : 2em;
-h1:before, .anchor:before { 
-    content: ''; 
-    display: block; 
-    position: relative; 
-    width: 0; 
-    height: $scroll_offset; 
-    margin-top: -$scroll_offset;
+.section-anchor {
+    scroll-margin-top: calc(var(--masthead-height, 4rem) + 0.75rem);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    html:has(.section-anchor) {
+        scroll-behavior: smooth;
+    }
 }
 
 .badge {

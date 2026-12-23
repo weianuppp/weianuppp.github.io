@@ -33,6 +33,13 @@
   document.addEventListener('DOMContentLoaded', function () {
     applyTheme(preference);
 
+    var masthead = document.querySelector('.masthead');
+    function updateMastheadHeight() {
+      root.style.setProperty('--masthead-height', masthead.offsetHeight + 'px');
+    }
+    updateMastheadHeight();
+    new ResizeObserver(updateMastheadHeight).observe(masthead);
+
     var switcher = document.querySelector('.theme-switcher');
     var themeToggle = switcher.querySelector('.theme-toggle');
     var themeOptions = switcher.querySelector('.theme-options');
